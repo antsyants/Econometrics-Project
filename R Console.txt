@@ -1,0 +1,427 @@
+
+R version 4.4.1 (2024-06-14) -- "Race for Your Life"
+Copyright (C) 2024 The R Foundation for Statistical Computing
+Platform: x86_64-apple-darwin20
+
+R is free software and comes with ABSOLUTELY NO WARRANTY.
+You are welcome to redistribute it under certain conditions.
+Type 'license()' or 'licence()' for distribution details.
+
+  Natural language support but running in an English locale
+
+R is a collaborative project with many contributors.
+Type 'contributors()' for more information and
+'citation()' on how to cite R or R packages in publications.
+
+Type 'demo()' for some demos, 'help()' for on-line help, or
+'help.start()' for an HTML browser interface to help.
+Type 'q()' to quit R.
+
+[R.app GUI 1.80 (8416) x86_64-apple-darwin20]
+
+[Workspace restored from /Users/angelinabenyahia/.RData]
+[History restored from /Users/angelinabenyahia/.Rapp.history]
+
+> library(readxl)
+> da=read_excel(projectdata.xlxs)
+Error: object 'projectdata.xlxs' not found
+> da=read_excel("/Users/angelinabenyahia/Desktop/econometrics projectprojectdata.xlsx")
+Error: `path` does not exist: ‘/Users/angelinabenyahia/Desktop/econometrics projectprojectdata.xlsx’
+> da=read_excel("/Users/angelinabenyahia/Desktop/econometrics project/projectdata.xlsx")
+                                                                          
+> View(da)
+Error in .External2(C_dataviewer, x, title) : unable to start data viewer
+In addition: Warning message:
+In View(da) : unable to open display
+> dim(da)
+[1] 120   7
+> da=data.frame(da)
+> summary(da)
+     Date           BNP.Stock.Price      AXA            Thales      
+ Length:120         Min.   :27.51   Min.   :13.80   Min.   : 46.80  
+ Class :character   1st Qu.:45.73   1st Qu.:21.63   1st Qu.: 77.49  
+ Mode  :character   Median :53.32   Median :23.52   Median : 93.30  
+                    Mean   :52.51   Mean   :24.05   Mean   : 98.97  
+                    3rd Qu.:59.79   3rd Qu.:25.96   3rd Qu.:120.45  
+                    Max.   :68.25   Max.   :34.81   Max.   :166.65  
+     Safran           frb3m            CAC40          
+ Min.   : 57.31   Min.   :-0.9650   Length:120        
+ 1st Qu.: 80.09   1st Qu.:-0.6215   Class :character  
+ Median :106.44   Median :-0.5435   Mode  :character  
+ Mean   :110.80   Mean   : 0.3085                     
+ 3rd Qu.:130.38   3rd Qu.:-0.0780                     
+ Max.   :220.50   Max.   : 3.8590                     
+> cac40=da[1,7]
+> bnp=da[1,2]
+> axa=da[1,3]
+> thales=da[1,4]
+> cac40=da[,7]
+> bnp=da[,2]
+> axa=da[,3]
+> thales=da[,4]
+> safran=da[,5]
+> frb3m=da[,6]
+> rcac40=c(NA,100*diff(log(cac40)))
+Error in log(cac40) : non-numeric argument to mathematical function
+> rbnp=c(NA,100*diff(log(bnp))
++ )
+> da=read_excel("/Users/angelinabenyahia/Desktop/econometrics project/projectdata.xlsx")
+                                                                                       
+> 
+> da=data.frame(da)
+> 
+> summary(da)
+     Date           BNP.Stock.Price      AXA            Thales           Safran      
+ Length:120         Min.   :27.51   Min.   :13.80   Min.   : 46.80   Min.   : 57.31  
+ Class :character   1st Qu.:45.73   1st Qu.:21.63   1st Qu.: 77.49   1st Qu.: 80.09  
+ Mode  :character   Median :53.32   Median :23.52   Median : 93.30   Median :106.44  
+                    Mean   :52.51   Mean   :24.05   Mean   : 98.97   Mean   :110.80  
+                    3rd Qu.:59.79   3rd Qu.:25.96   3rd Qu.:120.45   3rd Qu.:130.38  
+                    Max.   :68.25   Max.   :34.81   Max.   :166.65   Max.   :220.50  
+     frb3m             CAC40     
+ Min.   :-0.9650   Min.   :4237  
+ 1st Qu.:-0.6215   1st Qu.:4956  
+ Median :-0.5435   Median :5498  
+ Mean   : 0.3085   Mean   :5806  
+ 3rd Qu.:-0.0780   3rd Qu.:6665  
+ Max.   : 3.8590   Max.   :8206  
+> cac40=da[,7]
+> bnp=da[,2]
+> axa=da[,3]
+> thales=da[,4]
+> safran=da[,5]
+> frb3m=da[,6]
+>  rcac40=c(NA,100*diff(log(cac40)))
+> 
+> rbnp=c(NA,100*diff(log(bnp)))
+> raxa=c(NA,100*diff(log(axa)))
+> rthales=c(NA,100*diff(log(thales)))
+> rsafran=c(NA,100*diff(log(safran)))
+> frb3m=frb3m/12
+> ercac40=rcac40-frb3m
+> erbnp=rbnp-frbm3
+Error: object 'frbm3' not found
+> summary(frbm3)
+Error: object 'frbm3' not found
+> erbnp=rbnp-frb3m
+> eraxa=raxa-frb3m
+> erthales=rthales-frb3m
+> ersafran=rsafran-frb3m
+> plot(ercac40,erbnp,pch=19)
+> abline(lm(ercac40~erbnp))
+> dev.print(device=pdf,file="bnp_assoc.pdf")
+quartz 
+     2 
+> plot(ercac40,eraxa,pch=19)
+> abline(lm(ercac40~eraxa))
+> dev.print(device=pdf,file="axa_assoc.pdf")
+quartz 
+     2 
+> plot(ercac40,erthales,pch=19)
+> abline(lm(ercac40~erthales))
+> dev.print(device=pdf,file="thales_assoc.pdf")
+Error in dev.print(device = pdf, file = "thales_assoc.pdf") : 
+  no device to print from
+> abline(lm(ercac40~ersafran))
+Error in int_abline(a = a, b = b, h = h, v = v, untf = untf, ...) : 
+  plot.new has not been called yet
+> plot(ercac40,ersafran,pch=19)
+> abline(lm(ercac40~ersafran))
+> dev.print(device=pdf,file="safran_assoc.pdf")
+quartz 
+     2 
+> modelcapm=lm(erbnp~ercac40, data=da)
+> summary(modelcapm)
+
+Call:
+lm(formula = erbnp ~ ercac40, data = da)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-12.8118  -3.6432  -0.2759   2.8012  18.9893 
+
+Coefficients:
+            Estimate Std. Error t value Pr(>|t|)    
+(Intercept)   0.4787     0.5467   0.876    0.383    
+ercac40       1.6602     0.1148  14.463   <2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 5.94 on 117 degrees of freedom
+  (1 observation deleted due to missingness)
+Multiple R-squared:  0.6413,	Adjusted R-squared:  0.6382 
+F-statistic: 209.2 on 1 and 117 DF,  p-value: < 2.2e-16
+
+> modelcapm=lm(eraxa~ercac40, data=da)
+> summary(modelcapm)
+
+Call:
+lm(formula = eraxa ~ ercac40, data = da)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-11.841  -3.301   0.012   2.500  15.234 
+
+Coefficients:
+            Estimate Std. Error t value Pr(>|t|)    
+(Intercept)   0.1549     0.4296   0.361    0.719    
+ercac40       1.3664     0.0902  15.148   <2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 4.667 on 117 degrees of freedom
+  (1 observation deleted due to missingness)
+Multiple R-squared:  0.6623,	Adjusted R-squared:  0.6594 
+F-statistic: 229.5 on 1 and 117 DF,  p-value: < 2.2e-16
+
+> modelcapm=lm(erthales~ercac40, data=da)
+> summary(modelcapm)
+
+Call:
+lm(formula = erthales ~ ercac40, data = da)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-26.2888  -3.8295   0.5715   3.4348  19.8464 
+
+Coefficients:
+            Estimate Std. Error t value Pr(>|t|)    
+(Intercept)  -0.6341     0.5725  -1.108     0.27    
+ercac40       0.7120     0.1202   5.924 3.23e-08 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 6.22 on 117 degrees of freedom
+  (1 observation deleted due to missingness)
+Multiple R-squared:  0.2307,	Adjusted R-squared:  0.2242 
+F-statistic: 35.09 on 1 and 117 DF,  p-value: 3.234e-08
+
+> modelcapm=lm(ersafran~ercac40, data=da)
+> summary(modelcapm)
+
+Call:
+lm(formula = ersafran ~ ercac40, data = da)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-13.042  -3.091  -0.355   2.687  20.497 
+
+Coefficients:
+            Estimate Std. Error t value Pr(>|t|)    
+(Intercept) -0.55382    0.47448  -1.167    0.246    
+ercac40      1.25895    0.09963  12.637   <2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 5.155 on 117 degrees of freedom
+  (1 observation deleted due to missingness)
+Multiple R-squared:  0.5771,	Adjusted R-squared:  0.5735 
+F-statistic: 159.7 on 1 and 117 DF,  p-value: < 2.2e-16
+
+> library(lmtest)
+Loading required package: zoo
+
+Attaching package: ‘zoo’
+
+The following objects are masked from ‘package:base’:
+
+    as.Date, as.Date.numeric
+
+> coeftest(modelcapm)
+
+t test of coefficients:
+
+             Estimate Std. Error t value Pr(>|t|)    
+(Intercept) -0.553818   0.474482 -1.1672   0.2455    
+ercac40      1.258952   0.099626 12.6368   <2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+> library(stargazer)
+
+Please cite as: 
+
+ Hlavac, Marek (2022). stargazer: Well-Formatted Regression and Summary Statistics Tables.
+ R package version 5.2.3. https://CRAN.R-project.org/package=stargazer 
+
+> library(officer)
+
+Attaching package: ‘officer’
+
+The following object is masked from ‘package:readxl’:
+
+    read_xlsx
+
+> models=list(modelcapm)
+> stargazer(models, title = "Regression Results", type = "text", out = "capm.doc")
+
+Regression Results
+===============================================
+                        Dependent variable:    
+                    ---------------------------
+                             ersafran          
+-----------------------------------------------
+ercac40                      1.259***          
+                              (0.100)          
+                                               
+Constant                      -0.554           
+                              (0.474)          
+                                               
+-----------------------------------------------
+Observations                    119            
+R2                             0.577           
+Adjusted R2                    0.574           
+Residual Std. Error      5.155 (df = 117)      
+F Statistic          159.688*** (df = 1; 117)  
+===============================================
+Note:               *p<0.1; **p<0.05; ***p<0.01
+> modelcapm=lm(erbnp~ercac40, data=da)
+> coeftest(modelcapm)
+
+t test of coefficients:
+
+            Estimate Std. Error t value Pr(>|t|)    
+(Intercept)  0.47867    0.54670  0.8756   0.3831    
+ercac40      1.66023    0.11479 14.4632   <2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+> 
+> modelcapm=lm(eraxa~ercac40, data=da)
+> 
+> coeftest(modelcapm)
+
+t test of coefficients:
+
+            Estimate Std. Error t value Pr(>|t|)    
+(Intercept) 0.154902   0.429580  0.3606   0.7191    
+ercac40     1.366357   0.090198 15.1484   <2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+> models=list(modelcapm)
+> stargazer(models, title = "Regression Results", type = "text", out = "capm.doc")
+
+Regression Results
+===============================================
+                        Dependent variable:    
+                    ---------------------------
+                               eraxa           
+-----------------------------------------------
+ercac40                      1.366***          
+                              (0.090)          
+                                               
+Constant                       0.155           
+                              (0.430)          
+                                               
+-----------------------------------------------
+Observations                    119            
+R2                             0.662           
+Adjusted R2                    0.659           
+Residual Std. Error      4.667 (df = 117)      
+F Statistic          229.474*** (df = 1; 117)  
+===============================================
+Note:               *p<0.1; **p<0.05; ***p<0.01
+> modelcapm=lm(erthales~ercac40, data=da)
+> coeftest(modelcapm)
+
+t test of coefficients:
+
+            Estimate Std. Error t value  Pr(>|t|)    
+(Intercept) -0.63406    0.57247 -1.1076    0.2703    
+ercac40      0.71205    0.12020  5.9238 3.234e-08 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+> models=list(modelcapm)
+> stargazer(models, title = "Regression Results", type = "text", out = "capm.doc")
+
+Regression Results
+===============================================
+                        Dependent variable:    
+                    ---------------------------
+                             erthales          
+-----------------------------------------------
+ercac40                      0.712***          
+                              (0.120)          
+                                               
+Constant                      -0.634           
+                              (0.572)          
+                                               
+-----------------------------------------------
+Observations                    119            
+R2                             0.231           
+Adjusted R2                    0.224           
+Residual Std. Error      6.220 (df = 117)      
+F Statistic           35.091*** (df = 1; 117)  
+===============================================
+Note:               *p<0.1; **p<0.05; ***p<0.01
+> modelcapm=lm(erbnp~ercac40, data=da)
+> models=list(modelcapm)
+> stargazer(models, title = "Regression Results", type = "text", out = "capm.doc")
+
+Regression Results
+===============================================
+                        Dependent variable:    
+                    ---------------------------
+                               erbnp           
+-----------------------------------------------
+ercac40                      1.660***          
+                              (0.115)          
+                                               
+Constant                       0.479           
+                              (0.547)          
+                                               
+-----------------------------------------------
+Observations                    119            
+R2                             0.641           
+Adjusted R2                    0.638           
+Residual Std. Error      5.940 (df = 117)      
+F Statistic          209.183*** (df = 1; 117)  
+===============================================
+Note:               *p<0.1; **p<0.05; ***p<0.01
+> results <- data.frame(
++   Stock = c("BNP", "AXA", "Thales", "Safran"),
++   Beta = c(1.6602, 1.3664, 0.7120, 1.2589),
++   R_squared = c(0.6413, 0.6623, 0.2307, 0.5771)
++ )
+> write.csv(results, "CAPM_results.csv", row.names = FALSE)
+> 
+> results=data.frame(
++ +   Stock = c("BNP", "AXA", "Thales", "Safran"),
+Error: unexpected '=' in:
+"results=data.frame(
++   Stock ="
+> +   Beta = c(1.6602, 1.3664, 0.7120, 1.2589),
+Error: unexpected ',' in "+   Beta = c(1.6602, 1.3664, 0.7120, 1.2589),"
+> +   R_squared = c(0.6413, 0.6623, 0.2307, 0.5771))
+Error: unexpected ')' in "+   R_squared = c(0.6413, 0.6623, 0.2307, 0.5771))"
+> 
+> results=data.frame(
++   Stock = c("BNP", "AXA", "Thales", "Safran"),  Beta = c(1.6602, 1.3664, 0.7120, 1.2589),  R_squared = c(0.6413, 0.6623, 0.2307, 0.5771))
+> 
+> 
+> 
+> print(results)
+   Stock   Beta R_squared
+1    BNP 1.6602    0.6413
+2    AXA 1.3664    0.6623
+3 Thales 0.7120    0.2307
+4 Safran 1.2589    0.5771
+> install packages("quadprog")
+Error: unexpected symbol in "install packages"
+> install.packages("quadprog")
+--- Please select a CRAN mirror for use in this session ---
+trying URL 'https://cran.biotools.fr/bin/macosx/big-sur-x86_64/contrib/4.4/quadprog_1.5-8.tgz'
+Content type 'application/x-gzip' length 42061 bytes (41 KB)
+==================================================
+downloaded 41 KB
+
+
+The downloaded binary packages are in
+	/var/folders/f_/4tr0h_n926bdz3f2ktwzl5jr0000gn/T//RtmpRHhIGP/downloaded_packages
+> library(quadprog)
+> returns=da[,c("rbnp","raxa","rthales","rsafran")]
+Error in `[.data.frame`(da, , c("rbnp", "raxa", "rthales", "rsafran")) : 
+  undefined columns selected
+> 
